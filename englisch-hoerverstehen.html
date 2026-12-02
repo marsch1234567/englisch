@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Englisch Hörverstehen – Klasse 6</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #0f172a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .container { max-width: 760px; margin: 0 auto; }
+  header { background: var(--secondary); color: #fff; padding: 20px; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  header h1 { font-size: 1.35rem; margin-bottom: 4px; }
+  header p { font-size: 0.9rem; color: #cbd5e1; }
+
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    background: var(--card); border: 2px solid var(--border); color: var(--text);
+    padding: 10px 14px; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
+    cursor: pointer; white-space: nowrap; transition: all 0.15s;
+  }
+  .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .tab-btn .badge { display: inline-block; margin-left: 6px; font-size: 0.75rem; opacity: 0.85; }
+
+  .card { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+  .topic-tag { display: inline-block; background: #dbeafe; color: var(--primary-dark); font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  h2 { font-size: 1.2rem; margin-bottom: 6px; }
+  .setting-box { background: #f8fafc; border-left: 4px solid var(--primary); padding: 10px 14px; border-radius: 8px; font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+
+  .audio-panel { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .controls-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .btn {
+    border: none; border-radius: 10px; padding: 11px 16px; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.08s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-play { background: var(--primary); color: #fff; }
+  .btn-play:hover { background: var(--primary-dark); }
+  .btn-stop { background: #e2e8f0; color: var(--text); }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); font-size: 0.85rem; padding: 8px 12px; }
+
+  .speed-group { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); margin-left: auto; }
+  .speed-btn { background: #fff; border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+  .speed-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+
+  .status-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
+  .run-pill { background: #fef3c7; color: #92400e; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+
+  .transcript-box { margin-top: 14px; padding: 14px; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; display: none; }
+  .transcript-box.visible { display: block; }
+  .line { padding: 4px 6px; border-radius: 6px; margin-bottom: 4px; font-size: 0.94rem; }
+  .line.speaking { background: #dbeafe; font-weight: 600; }
+  .speaker { font-weight: 700; color: var(--primary-dark); }
+
+  .tip-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; margin-bottom: 16px; }
+
+  .question-block { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .question-block:last-of-type { border-bottom: none; }
+  .q-title { font-weight: 700; margin-bottom: 10px; font-size: 0.98rem; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-label {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; font-size: 0.93rem;
+  }
+  .option-label:hover { background: #f8fafc; }
+  .text-input {
+    width: 100%; max-width: 320px; padding: 10px 12px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 0.95rem;
+  }
+  .feedback { margin-top: 8px; padding: 8px 12px; border-radius: 8px; font-size: 0.88rem; display: none; }
+  .feedback.correct { display: block; background: var(--success-bg); color: #14532d; }
+  .feedback.wrong { display: block; background: var(--error-bg); color: #7f1d1d; }
+
+  .score-box { margin-top: 16px; padding: 14px; border-radius: 12px; background: #f8fafc; font-weight: 700; text-align: center; display: none; }
+  .voice-warning { background: #fef2f2; color: #991b1b; padding: 10px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 12px; display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🎧 English Listening Trainer – Klasse 6</h1>
+    <p>Hörverstehen trainieren wie in der Klassenarbeit (5 Übungen)</p>
+  </header>
+
+  <div id="voiceWarning" class="voice-warning">
+    Hinweis: Dein Browser hat noch keine englische Stimme geladen oder unterstützt keine Sprachausgabe. Falls nichts zu hören ist, öffne die Datei am besten in Chrome, Edge oder Safari.
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="card">
+    <span class="topic-tag" id="topicTag"></span>
+    <h2 id="title"></h2>
+    <div class="setting-box" id="setting"></div>
+
+    <div class="tip-banner">
+      💡 <strong>Klassenarbeits-Tipp:</strong> Lies erst alle 5 Fragen unten durch. Starte dann <strong>Durchgang 1</strong> (Grobverständnis), mache kurze Notizen und höre danach <strong>Durchgang 2</strong> für alle Details.
+    </div>
+
+    <div class="audio-panel">
+      <div class="controls-row">
+        <button class="btn btn-play" id="playBtn" onclick="togglePlay()">▶ Abspielen</button>
+        <button class="btn btn-stop" onclick="stopSpeech()">⏹ Stopp</button>
+        <div class="speed-group">
+          <span>Tempo:</span>
+          <button class="speed-btn" data-rate="0.8" onclick="setRate(0.8)">0.8x</button>
+          <button class="speed-btn active" data-rate="0.95" onclick="setRate(0.95)">Normal</button>
+          <button class="speed-btn" data-rate="1.15" onclick="setRate(1.15)">1.15x</button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="statusText">Bereit zum Starten</span>
+        <span class="run-pill" id="runCounter">Durchgang: 0 / 2</span>
+        <button class="btn btn-outline" onclick="toggleTranscript()">👁 Text zeigen / verstecken</button>
+      </div>
+
+      <div class="transcript-box" id="transcriptBox"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-bottom: 4px;">Aufgaben (Listening Comprehension)</h2>
+    <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 10px;">Beantworte die Fragen nach dem Hören und prüfe deine Ergebnisse.</p>
+    <div id="questionsContainer"></div>
+    <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn btn-play" onclick="checkAnswers()">✔ Antworten prüfen</button>
+      <button class="btn btn-stop" onclick="resetQuiz()">↺ Zurücksetzen</button>
+    </div>
+    <div class="score-box" id="scoreBox"></div>
+  </div>
+</div>
+
+<script>
+const exercises = [
+  {
+    id: 0,
+    shortTitle: "1. Kino-Pläne",
+    topic: "Freizeit, Uhrzeiten & Wegbeschreibung",
+    title: "Cinema Plans on Friday Afternoon",
+    setting: "Setting: Lucy calls her friend Sam on Friday afternoon to ask about the weekend.",
+    dialogue: [
+      { speaker: "Sam", voiceType: "male", text: "Hello, Sam speaking." },
+      { speaker: "Lucy", voiceType: "female", text: "Hi Sam, it’s Lucy! Listen, do you have any plans for tomorrow afternoon?" },
+      { speaker: "Sam", voiceType: "male", text: "Hey Lucy! Well, in the morning I have to help my dad in the garden, and at twelve o’clock we’re having lunch at my grandma’s house. Why are you asking?" },
+      { speaker: "Lucy", voiceType: "female", text: "My brother got two free tickets for the new adventure film at the Odeon Cinema, but he’s ill and can’t go. Would you like to come with me instead?" },
+      { speaker: "Sam", voiceType: "male", text: "Oh, brilliant! What time does the film start?" },
+      { speaker: "Lucy", voiceType: "female", text: "It starts at half past three, so we should meet outside the cinema at a quarter past three. Then we still have enough time to buy some popcorn and drinks." },
+      { speaker: "Sam", voiceType: "male", text: "Sounds great! How much money should I bring?" },
+      { speaker: "Lucy", voiceType: "female", text: "Well, the tickets are free, of course. A large popcorn and a cola are about six pounds fifty. Let’s say ten pounds, just to be safe." },
+      { speaker: "Sam", voiceType: "male", text: "Okay, no problem. How do I get to the Odeon Cinema? Is it near the train station?" },
+      { speaker: "Lucy", voiceType: "female", text: "No, not really. Take the number 14 bus from the market square and get off at Queen’s Park. The cinema is right opposite the bus stop, next to the big supermarket." },
+      { speaker: "Sam", voiceType: "male", text: "Got it! Number 14 to Queen’s Park. See you tomorrow at three fifteen, Lucy!" },
+      { speaker: "Lucy", voiceType: "female", text: "Bye, Sam!" }
+    ],
+    questions: [
+      {
+        type: "mc",
+        q: "1. Why can’t Lucy’s brother go to the cinema?",
+        options: ["He has to help his dad in the garden.", "He is sick.", "He has to visit his grandma."],
+        correct: 1,
+        explanation: "Im Text sagt Lucy: 'he’s ill and can’t go' (ill = sick = krank)."
+      },
+      {
+        type: "mc",
+        q: "2. True or False: Sam and Lucy want to meet at 3:30 in front of the cinema.",
+        options: ["True (Richtig)", "False (Falsch)"],
+        correct: 1,
+        explanation: "Falsch! Der Film fängt um 3:30 Uhr (half past three) an, sie treffen sich aber schon um 3:15 Uhr (a quarter past three)."
+      },
+      {
+        type: "text",
+        q: "3. Which bus number goes to Queen’s Park? (Nur die Zahl eingeben)",
+        accepted: ["14", "number 14", "no. 14", "bus 14"],
+        explanation: "Richtig ist Bus Nummer 14 ('number 14 bus')."
+      },
+      {
+        type: "mc",
+        q: "4. What is Sam doing on Saturday morning?",
+        options: ["Having lunch at his grandma’s house.", "Buying popcorn at the supermarket.", "Helping his dad in the garden."],
+        correct: 2,
+        explanation: "Am Morgen hilft er seinem Vater im Garten ('in the morning I have to help my dad in the garden')."
+      },
+      {
+        type: "mc",
+        q: "5. Where is the Odeon Cinema?",
+        options: ["Near the train station, behind Queen’s Park.", "Opposite the bus stop at Queen’s Park, next to the supermarket.", "At the market square, opposite the supermarket."],
+        correct: 1,
+        explanation: "Das Kino liegt gegenüber der Bushaltestelle Queen’s Park, direkt neben dem großen Supermarkt."
+      }
+    ]
+  },
+  {
+    id: 1,
+    shortTitle: "2. Neue Schule & AGs",
+    topic: "Schule, Stundenplan & Clubs",
+    title: "New at Brookside School",
+    setting: "Setting: Ben is new at Brookside School in Bristol. His classmate Maya shows him around during break.",
+    dialogue: [
+      { speaker: "Maya", voiceType: "female", text: "Hi Ben! How was your first morning at Brookside School?" },
+      { speaker: "Ben", voiceType: "male", text: "Hi Maya! It was really good, thanks. Everyone is super friendly. Only our timetable is a bit confusing." },
+      { speaker: "Maya", voiceType: "female", text: "Don’t worry, you’ll learn it quickly. What lessons do you have after lunch today?" },
+      { speaker: "Ben", voiceType: "male", text: "Let me check my card. At one fifteen I have Science in room 204, and then Double Geography until three o’clock." },
+      { speaker: "Maya", voiceType: "female", text: "Oh, Mr Harris teaches Science in 204. He’s really funny! Are you joining any after-school clubs this term?" },
+      { speaker: "Ben", voiceType: "male", text: "I’d love to play football, or maybe join the drama club. When do they meet?" },
+      { speaker: "Maya", voiceType: "female", text: "Football practice is on Tuesdays from three thirty to five on the sports field. Drama club is on Thursdays in the assembly hall." },
+      { speaker: "Ben", voiceType: "male", text: "That’s great because they’re on different days! Do I need to pay anything for the clubs?" },
+      { speaker: "Maya", voiceType: "female", text: "No, both clubs are completely free. You only need to bring your trainers for football and tell Mrs Clark in the school office before Friday." },
+      { speaker: "Ben", voiceType: "male", text: "Awesome! Let’s go to the canteen now, I’m starving." }
+    ],
+    questions: [
+      {
+        type: "mc",
+        q: "1. Which lesson does Ben have at 1:15 pm?",
+        options: ["Geography", "Drama", "Science"],
+        correct: 2,
+        explanation: "Um 1:15 Uhr hat Ben Science in Raum 204 ('At one fifteen I have Science')."
+      },
+      {
+        type: "text",
+        q: "2. What is the room number for Science? (Nur die Zahl eingeben)",
+        accepted: ["204", "room 204"],
+        explanation: "Science findet in Raum 204 statt ('room 204')."
+      },
+      {
+        type: "mc",
+        q: "3. When is football practice?",
+        options: ["On Thursdays from 3:30 to 5:00.", "On Tuesdays from 3:30 to 5:00.", "On Fridays at 1:15."],
+        correct: 1,
+        explanation: "Fußballtraining ist dienstags von 15:30 bis 17:00 Uhr ('on Tuesdays from three thirty to five')."
+      },
+      {
+        type: "mc",
+        q: "4. True or False: Ben has to pay 5 pounds for the drama club.",
+        options: ["True (Richtig)", "False (Falsch)"],
+        correct: 1,
+        explanation: "Falsch! Maya sagt: 'both clubs are completely free' (beide AGs sind kostenlos)."
+      },
+      {
+        type: "mc",
+        q: "5. Who does Ben have to tell before Friday if he wants to join?",
+        options: ["Mr Harris", "Mrs Clark in the school office", "The football coach"],
+        correct: 1,
+        explanation: "Er muss Mrs Clark im Sekretariat ('in the school office') vor Freitag Bescheid sagen."
+      }
+    ]
+  },
+  {
+    id: 2,
+    shortTitle: "3. Bahnhof & Reise",
+    topic: "Durchsagen, Gleise & Verspätungen",
+    title: "At London Paddington Station",
+    setting: "Setting: Tom and his mum are at the train station in London. Listen to the conversation and the station announcement.",
+    dialogue: [
+      { speaker: "Tom", voiceType: "male", text: "Mum, look at the big screen! Our train to Oxford isn’t on platform 3 anymore." },
+      { speaker: "Mum", voiceType: "female", text: "Oh, really? Let’s listen to the announcement." },
+      { speaker: "Announcer", voiceType: "male", text: "Attention please. This is a platform alteration. The ten forty-five Great Western train to Oxford will now depart from platform 8 instead of platform 3. We are sorry for the delay of fifteen minutes due to signal problems." },
+      { speaker: "Tom", voiceType: "male", text: "Platform 8! And it’s fifteen minutes late, so it leaves at eleven o’clock now." },
+      { speaker: "Mum", voiceType: "female", text: "Yes, good thing we listened carefully! That gives us enough time to buy some sandwiches and water for the journey." },
+      { speaker: "Tom", voiceType: "male", text: "Can we also get a magazine at the newsagent’s near platform 8?" },
+      { speaker: "Mum", voiceType: "female", text: "Sure, Tom. Let’s walk over to platform 8 first so we don’t miss it." }
+    ],
+    questions: [
+      {
+        type: "mc",
+        q: "1. Where are Tom and his mum going?",
+        options: ["To London", "To Oxford", "To Bristol"],
+        correct: 1,
+        explanation: "Sie nehmen den Zug nach Oxford ('train to Oxford')."
+      },
+      {
+        type: "text",
+        q: "2. Which platform does the train leave from now? (Nur die Zahl eingeben)",
+        accepted: ["8", "platform 8"],
+        explanation: "Der Zug fährt jetzt von Gleis 8 ab ('depart from platform 8 instead of platform 3')."
+      },
+      {
+        type: "mc",
+        q: "3. Why is the train delayed?",
+        options: ["Because of bad weather.", "Because of signal problems.", "Because the driver is ill."],
+        correct: 1,
+        explanation: "In der Durchsage heißt es: 'due to signal problems' (wegen Signalstörungen)."
+      },
+      {
+        type: "mc",
+        q: "4. What time does the train leave now?",
+        options: ["At 10:45", "At 11:00", "At 11:15"],
+        correct: 1,
+        explanation: "Ursprünglich 10:45 Uhr plus 15 Minuten Verspätung ergibt 11:00 Uhr ('leaves at eleven o’clock now')."
+      },
+      {
+        type: "mc",
+        q: "5. What does Tom want to buy at the newsagent’s?",
+        options: ["Sandwiches and water", "A train ticket", "A magazine"],
+        correct: 2,
+        explanation: "Tom fragt: 'Can we also get a magazine at the newsagent’s?'"
+      }
+    ]
+  },
+  {
+    id: 3,
+    shortTitle: "4. Einkaufen im Sportladen",
+    topic: "Shopping, Preise, Größen & Farben",
+    title: "Shopping at the Sports Shop",
+    setting: "Setting: Emily wants to buy a new hoodie for PE (Sportunterricht) at a sports shop in Manchester.",
+    dialogue: [
+      { speaker: "Shop Assistant", voiceType: "male", text: "Good afternoon! Can I help you with anything?" },
+      { speaker: "Emily", voiceType: "female", text: "Yes, please. I’m looking for a warm hoodie for school sports. Do you have this blue one in a medium?" },
+      { speaker: "Shop Assistant", voiceType: "male", text: "Let me check the rack for you. Hmm, I’m sorry, we only have the blue hoodie in small and large." },
+      { speaker: "Emily", voiceType: "female", text: "Oh, that’s a pity. Do you have a medium in another colour?" },
+      { speaker: "Shop Assistant", voiceType: "male", text: "Yes! We have medium in dark green and in grey. Here you are." },
+      { speaker: "Emily", voiceType: "female", text: "I really like the dark green one! How much is it?" },
+      { speaker: "Shop Assistant", voiceType: "male", text: "It was thirty-two pounds, but today there is a special discount, so it’s only twenty-four pounds fifty." },
+      { speaker: "Emily", voiceType: "female", text: "Brilliant! My mum gave me thirty pounds, so I have enough money. I’ll take the dark green hoodie in medium, please." },
+      { speaker: "Shop Assistant", voiceType: "male", text: "Great choice! The changing rooms are over there if you want to try it on first." }
+    ],
+    questions: [
+      {
+        type: "mc",
+        q: "1. What does Emily want to buy?",
+        options: ["Running shoes", "A hoodie", "Sports shorts"],
+        correct: 1,
+        explanation: "Sie sucht einen Kapuzenpullover ('a warm hoodie for school sports')."
+      },
+      {
+        type: "mc",
+        q: "2. Why doesn’t Emily buy the blue one?",
+        options: ["It is too expensive.", "They don’t have it in size medium.", "She doesn’t like the colour."],
+        correct: 1,
+        explanation: "Den blauen Hoodie gibt es nur in Small und Large, nicht in Medium."
+      },
+      {
+        type: "mc",
+        q: "3. Which colour does Emily choose?",
+        options: ["Grey", "Blue", "Dark green"],
+        correct: 2,
+        explanation: "Sie entscheidet sich für Dunkelgrün ('I’ll take the dark green hoodie')."
+      },
+      {
+        type: "text",
+        q: "4. How much does the hoodie cost today? (Preis in Pfund, z.B. 24.50)",
+        accepted: ["24.50", "24,50", "£24.50", "24.5"],
+        explanation: "Durch den Rabatt kostet er heute £24.50 ('twenty-four pounds fifty')."
+      },
+      {
+        type: "mc",
+        q: "5. True or False: Emily doesn’t have enough money to pay for it.",
+        options: ["True (Richtig)", "False (Falsch)"],
+        correct: 1,
+        explanation: "Falsch! Ihre Mutter hat ihr 30 Pfund gegeben, und der Pullover kostet 24,50 Pfund."
+      }
+    ]
+  },
+  {
+    id: 4,
+    shortTitle: "5. Ausflug nach Brighton",
+    topic: "Wetter, Aktivitäten & Treffpunkt",
+    title: "A Day Trip to Brighton",
+    setting: "Setting: Jack tells his cousin Sarah on the phone about his Sunday trip to the seaside town of Brighton.",
+    dialogue: [
+      { speaker: "Sarah", voiceType: "female", text: "Hey Jack! How was your weekend? Did you go to Brighton with your parents?" },
+      { speaker: "Jack", voiceType: "male", text: "Hi Sarah! Yes, we went on Sunday. We took the early train at eight thirty and arrived just before ten." },
+      { speaker: "Sarah", voiceType: "female", text: "Nice! Was the weather good at the beach?" },
+      { speaker: "Jack", voiceType: "male", text: "In the morning it was a bit cloudy and windy, so we walked around the old streets and visited the Royal Pavilion. In the afternoon, the sun came out!" },
+      { speaker: "Sarah", voiceType: "female", text: "Did you go swimming in the sea?" },
+      { speaker: "Jack", voiceType: "male", text: "No way, the water was freezing cold! Instead, we went to Brighton Pier, ate fish and chips, and played some games in the arcade." },
+      { speaker: "Sarah", voiceType: "female", text: "That sounds like so much fun! When did you get back home?" },
+      { speaker: "Jack", voiceType: "male", text: "We caught the six o’clock train back and got home at seven twenty. I was really tired, but it was a fantastic day!" }
+    ],
+    questions: [
+      {
+        type: "mc",
+        q: "1. How did Jack and his parents travel to Brighton?",
+        options: ["By car", "By bus", "By train"],
+        correct: 2,
+        explanation: "Sie fuhren mit dem Zug ('We took the early train at eight thirty')."
+      },
+      {
+        type: "mc",
+        q: "2. What was the weather like in the morning?",
+        options: ["Sunny and hot", "Cloudy and windy", "Rainy and stormy"],
+        correct: 1,
+        explanation: "Am Morgen war es bewölkt und windig ('a bit cloudy and windy')."
+      },
+      {
+        type: "mc",
+        q: "3. True or False: Jack went swimming in the sea.",
+        options: ["True (Richtig)", "False (Falsch)"],
+        correct: 1,
+        explanation: "Falsch! Das Wasser war eiskalt ('freezing cold'), deshalb ist er nicht schwimmen gegangen."
+      },
+      {
+        type: "mc",
+        q: "4. What did they eat at Brighton Pier?",
+        options: ["Burgers and fries", "Fish and chips", "Ice cream and cake"],
+        correct: 1,
+        explanation: "Sie haben am Pier Fish and Chips gegessen ('ate fish and chips')."
+      },
+      {
+        type: "text",
+        q: "5. What time did Jack arrive back home? (Uhrzeit eingeben, z.B. 7:20)",
+        accepted: ["7:20", "7.20", "19:20", "seven twenty"],
+        explanation: "Er kam um 7:20 Uhr abends wieder zu Hause an ('got home at seven twenty')."
+      }
+    ]
+  }
+];
+
+let currentIdx = 0;
+let isPlaying = false;
+let currentLine = 0;
+let speechRate = 0.95;
+let completedRuns = [0, 0, 0, 0, 0];
+let voices = [];
+
+function loadVoices() {
+  voices = window.speechSynthesis.getVoices();
+  const enVoices = voices.filter(v => v.lang.startsWith("en"));
+  if (voices.length > 0 && enVoices.length === 0) {
+    document.getElementById("voiceWarning").style.display = "block";
+  }
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+} else {
+  document.getElementById("voiceWarning").style.display = "block";
+}
+
+function getEnglishVoice(type) {
+  const enVoices = voices.filter(v => v.lang.startsWith("en"));
+  const ukVoices = enVoices.filter(v => v.lang.includes("GB") || v.lang.includes("UK"));
+  const pool = ukVoices.length > 0 ? ukVoices : enVoices;
+  if (pool.length === 0) return null;
+
+  if (type === "female") {
+    return pool.find(v => /female|kate|serena|hazel|libby|sonia|samantha|victoria|google uk english female/i.test(v.name)) || pool[0];
+  } else {
+    return pool.find(v => /male|daniel|oliver|ryan|arthur|george|alex|google uk english male/i.test(v.name)) || pool[pool.length - 1];
+  }
+}
+
+function renderTabs() {
+  const tabsEl = document.getElementById("tabs");
+  tabsEl.innerHTML = exercises.map((ex, i) => `
+    <button class="tab-btn ${i === currentIdx ? 'active' : ''}" onclick="selectExercise(${i})">
+      ${ex.shortTitle}
+    </button>
+  `).join("");
+}
+
+function selectExercise(idx) {
+  stopSpeech();
+  currentIdx = idx;
+  renderTabs();
+  renderExercise();
+}
+
+function renderExercise() {
+  const ex = exercises[currentIdx];
+  document.getElementById("topicTag").textContent = ex.topic;
+  document.getElementById("title").textContent = ex.title;
+  document.getElementById("setting").textContent = ex.setting;
+  document.getElementById("runCounter").textContent = `Durchgang: ${completedRuns[currentIdx]} / 2`;
+  document.getElementById("statusText").textContent = "Bereit zum Starten";
+  document.getElementById("scoreBox").style.display = "none";
+
+  const tBox = document.getElementById("transcriptBox");
+  tBox.classList.remove("visible");
+  tBox.innerHTML = ex.dialogue.map((line, i) => `
+    <div class="line" id="line-${i}">
+      <span class="speaker">${line.speaker}:</span> ${line.text}
+    </div>
+  `).join("");
+
+  const qContainer = document.getElementById("questionsContainer");
+  qContainer.innerHTML = ex.questions.map((q, qIdx) => {
+    let inputHtml = "";
+    if (q.type === "mc") {
+      inputHtml = `<div class="options">` + q.options.map((opt, oIdx) => `
+        <label class="option-label">
+          <input type="radio" name="q-${qIdx}" value="${oIdx}">
+          <span>${opt}</span>
+        </label>
+      `).join("") + `</div>`;
+    } else {
+      inputHtml = `<input type="text" class="text-input" id="input-${qIdx}" placeholder="Deine Antwort...">`;
+    }
+    return `
+      <div class="question-block">
+        <div class="q-title">${q.q}</div>
+        ${inputHtml}
+        <div class="feedback" id="fb-${qIdx}"></div>
+      </div>
+    `;
+  }).join("");
+}
+
+function setRate(rate) {
+  speechRate = rate;
+  document.querySelectorAll(".speed-btn").forEach(btn => {
+    btn.classList.toggle("active", parseFloat(btn.dataset.rate) === rate);
+  });
+}
+
+function togglePlay() {
+  if (isPlaying) {
+    stopSpeech();
+  } else {
+    startSpeech();
+  }
+}
+
+function startSpeech() {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  isPlaying = true;
+  currentLine = 0;
+  document.getElementById("playBtn").textContent = "⏸ Abbrechen";
+  speakNextLine();
+}
+
+function speakNextLine() {
+  const ex = exercises[currentIdx];
+  if (!isPlaying || currentLine >= ex.dialogue.length) {
+    if (isPlaying && currentLine >= ex.dialogue.length) {
+      completedRuns[currentIdx]++;
+      document.getElementById("runCounter").textContent = `Durchgang: ${completedRuns[currentIdx]} / 2`;
+      document.getElementById("statusText").textContent = "Fertig abgespielt!";
+    }
+    isPlaying = false;
+    document.getElementById("playBtn").textContent = "▶ Nochmals abspielen";
+    highlightLine(-1);
+    return;
+  }
+
+  const item = ex.dialogue[currentLine];
+  highlightLine(currentLine);
+  document.getElementById("statusText").textContent = `Es spricht: ${item.speaker} (${currentLine + 1}/${ex.dialogue.length})`;
+
+  const utter = new SpeechSynthesisUtterance(item.text);
+  const voice = getEnglishVoice(item.voiceType);
+  if (voice) utter.voice = voice;
+  utter.lang = "en-GB";
+  utter.rate = speechRate;
+  utter.pitch = item.voiceType === "female" ? 1.12 : 0.92;
+
+  utter.onend = () => {
+    currentLine++;
+    setTimeout(speakNextLine, 350);
+  };
+  utter.onerror = () => {
+    isPlaying = false;
+    document.getElementById("playBtn").textContent = "▶ Abspielen";
+    document.getElementById("statusText").textContent = "Wiedergabe gestoppt";
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+function stopSpeech() {
+  isPlaying = false;
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  document.getElementById("playBtn").textContent = "▶ Abspielen";
+  document.getElementById("statusText").textContent = "Gestoppt";
+  highlightLine(-1);
+}
+
+function highlightLine(idx) {
+  document.querySelectorAll(".line").forEach((el, i) => {
+    el.classList.toggle("speaking", i === idx);
+  });
+}
+
+function toggleTranscript() {
+  document.getElementById("transcriptBox").classList.toggle("visible");
+}
+
+function checkAnswers() {
+  const ex = exercises[currentIdx];
+  let score = 0;
+
+  ex.questions.forEach((q, qIdx) => {
+    const fb = document.getElementById(`fb-${qIdx}`);
+    let isCorrect = false;
+
+    if (q.type === "mc") {
+      const selected = document.querySelector(`input[name="q-${qIdx}"]:checked`);
+      if (selected && parseInt(selected.value, 10) === q.correct) {
+        isCorrect = true;
+      }
+    } else {
+      const val = (document.getElementById(`input-${qIdx}`).value || "").trim().toLowerCase();
+      if (q.accepted.some(ans => val === ans.toLowerCase())) {
+        isCorrect = true;
+      }
+    }
+
+    if (isCorrect) {
+      score++;
+      fb.className = "feedback correct";
+      fb.textContent = "✔ Richtig! " + q.explanation;
+    } else {
+      fb.className = "feedback wrong";
+      fb.textContent = "✘ Leider falsch. " + q.explanation;
+    }
+  });
+
+  const scoreBox = document.getElementById("scoreBox");
+  scoreBox.style.display = "block";
+  scoreBox.textContent = `Ergebnis: ${score} von ${ex.questions.length} Punkten erreicht!`;
+}
+
+function resetQuiz() {
+  renderExercise();
+}
+
+renderTabs();
+renderExercise();
+</script>
+</body>
+</html>
